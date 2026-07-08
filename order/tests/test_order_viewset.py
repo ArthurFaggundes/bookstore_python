@@ -3,6 +3,7 @@ import json # usado com dumps, load, etc.
 from django.urls import reverse # para procurar url pelo nome: "/api/v1/orders/" -> reverse("orders")
 from rest_framework import status # para cod. https -> 404, 200, etc. == assert response.status_code == 200
 from rest_framework.test import APIClient, APITestCase # faz requisições, classe base para testes de API.
+from rest_framework.authtoken.models import Token
 
 #* arquivos do projeto ::
 from order.factories import OrderFactory, UserFactory
@@ -21,8 +22,16 @@ class TestOrderViewSet(APITestCase): # especifica para APIs REST (cria bancos te
             title="mouse", price=100, category=[self.category], description='...' # category=[self.category] -> pega o argumento de antes, nesse caso categoria: technology 
         )
         self.order = OrderFactory(product=[self.product]) # (product=[self.product], pega arg. de antes
+        #! Add token auth.
+        self.user = UserFactory()
+        token = Token.objects.create(user=self.user) # gera um token de autenticação
+        token.save()
 
     def test_order(self):
+        #! Add token auth.
+        token = Token.objects.get(user__username=self.user.username) 
+        self.client.credentials(HTTP_AUTHORIZATION="Token " + token.key) 
+
         response = self.client.get(
             reverse("order-list", kwargs={"version": "v1"})) # gera: /api/v1/order/
 
@@ -30,20 +39,20 @@ class TestOrderViewSet(APITestCase): # especifica para APIs REST (cria bancos te
         order_data = json.loads(response.content) # pega o conteúdo e converte em dict #* também pode ser: order_data = response.data
 
         self.assertEqual( # verifica se o 1º produto do 1º pedido tem o título == mouse
-            order_data[0]["product"][0]["title"], self.product.title
+            order_data["results"][0]["product"][0]["title"], self.product.title
         )
         self.assertEqual(
-            order_data[0]["product"][0]["price"], # -> onde procura
+            order_data["results"][0]["product"][0]["price"], # -> onde procura
             self.product.price # -> o que procura
         )
         self.assertEqual(
-            order_data[0]["product"][0]["active"], self.product.active
+            order_data["results"][0]["product"][0]["active"], self.product.active
         )
         self.assertEqual(
-            order_data[0]["product"][0]["description"], self.product.description
+            order_data["results"][0]["product"][0]["description"], self.product.description
         )
         self.assertEqual(
-            order_data[0]["product"][0]["category"][0]["title"],
+            order_data["results"][0]["product"][0]["category"][0]["title"],
             self.category.title,
         )
 
