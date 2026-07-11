@@ -21,6 +21,7 @@ class TestProductViewSet(APITestCase):
         self.product = ProductFactory(
             title="pro controller",
             price=200.00,
+            description="...",
         )
 
     def test_get_all_product(self): # verifica se api consegue lisatr os produtos
@@ -33,6 +34,7 @@ class TestProductViewSet(APITestCase):
 
         self.assertEqual(product_data["results"][0]["title"], self.product.title)
         self.assertEqual(product_data["results"][0]["price"], self.product.price)
+        self.assertEqual(product_data["results"][0]["description"], self.product.description)
         self.assertEqual(product_data["results"][0]["active"], self.product.active)
 
     def test_create_product(self):
