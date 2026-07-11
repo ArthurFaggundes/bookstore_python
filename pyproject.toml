@@ -1,6 +1,7 @@
 [project]
 name = "bookstore"
 version = "0.1.0"
+package-mode = false
 description = "description"
 authors = [
     {name = "Arthur Faggundês",email = "arthurhfagundes6@gmail.com"}
