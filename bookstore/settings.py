@@ -43,7 +43,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'debug_toolbar',
     'order',
-    'product',
+    'product'
 ]
 
 MIDDLEWARE = [ # interceptador de requisções
