@@ -3,35 +3,31 @@ on: [pull_request]
 jobs:
 
   qa:
-    name: Quality check
-    runs-on: ubuntu-18.04
+    name: Quality Assurance
+    runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v1
+      - name: Checkout Repository
+      - uses: actions/checkout@v4
+
       - name: Set up Python
-        uses: actions/setup-python@master
+        uses: actions/setup-python@v5
         with:
-          python-version: 3.8
+          python-version: "3.11"
+
       - name: Install poetry
         run: |
-          pip install -U pip
+          python -m pip install --upgrade pip
           pip install poetry
-          poetry install
-        env:
-          POETRY_VIRTUALENVS_CREATE: false
-
-      - name: View poetry --help
-        run: poetry --help
-
-      - name: Install dependencies
-        shell: bash
-        run: python -m poetry install
+          poetry config virtualenvs.create false
+          poetry install --no-interaction
 
       - name: Test
         run: |
           poetry run python manage.py test
       - name: Wemake Python Stylguide
         uses: wemake-services/wemake-python-styleguide@0.16.0
-        continue-on-error: true
+        continue-on-error: true # geralmente é usado FALSE
         with:
           reporter: 'github-pr-review'
         env:
