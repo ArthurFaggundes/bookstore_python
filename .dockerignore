@@ -1,8 +1,5 @@
-.venv
-.git
+venv/
 __pycache__
 *.pyc
-node_modules
-media
 staticfiles
-.env
+env.dev
