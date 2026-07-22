@@ -26,7 +26,10 @@ SECRET_KEY = "django-insecure-fn-f81ueq!y+!*g(p#(%7&2(gd0c682z5t1ub-6j9hg)eu$qyt
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'ebac-bookstore-api.herokuapp.com', 'drsantos20.pythonanywhere.com']
+ALLOWED_HOSTS = [
+    'localhost', '127.0.0.1', 
+    'ebac-bookstore-api.herokuapp.com', 
+    'Arthur0Fagundes.pythonanywhere.com']
 
 
 # Application definition
