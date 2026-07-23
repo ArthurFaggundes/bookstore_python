@@ -12,7 +12,7 @@ def update(request):
         stored on PythonAnywhere in the git.Repo() as parameter.
         Here the name of my directory is "test.pythonanywhere.com"
         '''
-        repo = git.Repo('/home/Arthur0Fagundes/bookstore_python')
+        repo = git.Repo('/home/arthur0fagundes/bookstore_python')
         origin = repo.remotes.origin
 
         origin.pull()
